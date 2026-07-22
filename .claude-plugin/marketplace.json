@@ -1,0 +1,15 @@
+{
+  "name": "marinos-plugins",
+  "owner": {
+    "name": "Marinos Zinonos"
+  },
+  "plugins": [
+    {
+      "name": "concise-style",
+      "source": "./plugins/concise-style",
+      "description": "Makes Claude explain things briefly: short bursts, simple vocabulary, no preamble.",
+      "category": "productivity",
+      "keywords": ["output-style", "concise", "communication"]
+    }
+  ]
+}
