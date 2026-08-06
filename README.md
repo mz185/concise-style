@@ -1,18 +1,26 @@
 # concise-style
 
-A Claude Code plugin that makes Claude explain things briefly: bullet points, simple vocabulary, spaced out and easy to scan.
+A Claude Code plugin that makes Claude explain things briefly, shaped for an experienced developer reading coding-agent output: precise terms, explanation next to the code it refers to, nothing said twice.
 
 It works by injecting a communication-style instruction into every session via a `SessionStart` hook (the current replacement for the deprecated output styles feature). It affects prose only; code quality and completeness are unchanged.
 
 ## What it does
 
 - Explanations capped at 2-3 sentences, expanding only when asked
-- Bullet points by default instead of paragraphs — one idea per bullet, under ~15 words
-- Output spaced out: blank lines between groups, short bold headers when there are multiple topics
-- Simple, everyday vocabulary; no jargon unless you use it first
-- Built for scanning — grasp the answer without reading every word
-- No preamble, recaps, or "in summary" sections
-- Prefers a short code snippet over a paragraph describing code
+- Bullets for lists of independent items, prose for reasoning where one step depends on the last
+- One idea per bullet, with no arbitrary word cap forcing an idea across two lines
+- Exact technical terms, not plain-language paraphrases; only project-specific or obscure terms get an inline definition
+- Explanation sits next to the code it refers to, never collected into a summary at the end
+- Shows the code or describes it, never both
+- One file or one concern per block, ordered by what you need to decide first
+- Change reports follow a fixed order: what changed, why, what to verify, what is risky
+- New files, functions and concepts are named before a walkthrough uses them
+- Diagrams only for structure or data flow across three or more components
+- No preamble, analogies, worked examples, lists of what stayed the same, or closing summaries
+- Long detail is offered on request rather than emitted up front
+
+The reasoning behind each rule, and the cognitive load and multimedia-learning
+principle it comes from, is in [docs/RATIONALE.md](docs/RATIONALE.md).
 
 ## Install
 
@@ -23,7 +31,7 @@ In Claude Code, run:
 /plugin install concise-style@marinos-plugins
 ```
 
-Then start a new session (or run `/reload-plugins`). Ask Claude to explain something — answers should come back short.
+Then start a new session (or run `/reload-plugins`). Ask Claude to explain something; answers should come back short.
 
 Working from a local clone? Point the first command at the folder instead: `/plugin marketplace add /path/to/concise-style`.
 
@@ -41,6 +49,7 @@ Edit the instruction text in `plugins/concise-style/hooks/inject-style.sh`, then
 
 ```
 .claude-plugin/marketplace.json          Marketplace manifest
+docs/RATIONALE.md                        Why each rule exists
 plugins/concise-style/
   .claude-plugin/plugin.json             Plugin manifest
   hooks/hooks.json                       Registers the SessionStart hook
