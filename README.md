@@ -1,14 +1,16 @@
 # concise-style
 
-A Claude Code plugin that makes Claude explain things briefly: short bursts of info, simple vocabulary, no preamble.
+A Claude Code plugin that makes Claude explain things briefly: bullet points, simple vocabulary, spaced out and easy to scan.
 
 It works by injecting a communication-style instruction into every session via a `SessionStart` hook (the current replacement for the deprecated output styles feature). It affects prose only; code quality and completeness are unchanged.
 
 ## What it does
 
 - Explanations capped at 2-3 sentences, expanding only when asked
+- Bullet points by default instead of paragraphs — one idea per bullet, under ~15 words
+- Output spaced out: blank lines between groups, short bold headers when there are multiple topics
 - Simple, everyday vocabulary; no jargon unless you use it first
-- One idea per line, one line per step
+- Built for scanning — grasp the answer without reading every word
 - No preamble, recaps, or "in summary" sections
 - Prefers a short code snippet over a paragraph describing code
 
