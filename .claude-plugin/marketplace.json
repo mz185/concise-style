@@ -1,5 +1,6 @@
 {
   "name": "marinos-plugins",
+  "description": "Claude Code plugins by Marinos Zinonos.",
   "owner": {
     "name": "Marinos Zinonos"
   },
@@ -7,7 +8,7 @@
     {
       "name": "concise-style",
       "source": "./plugins/concise-style",
-      "description": "Makes Claude explain things briefly: short bursts, simple vocabulary, no preamble.",
+      "description": "Makes Claude explain things briefly, shaped for an expert reader: precise terms, explanation next to the code, no redundant narration.",
       "category": "productivity",
       "keywords": ["output-style", "concise", "communication"]
     }
